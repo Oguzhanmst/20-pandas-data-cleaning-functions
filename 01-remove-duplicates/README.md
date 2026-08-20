@@ -1,14 +1,14 @@
 # Remove Duplicates
 
-<div align="center">  
-  <img src="./remove_duplicates.png" alt="Remove Duplicates Function">
+<div align="center">
+  <img src="./remove_duplicates.png" alt="Remove Duplicates Function" width="700">
 </div>
 
 ### Fonksiyonun Temel Amacı
 
 Bu fonksiyonun temel amacı, elimizdeki veriler içerisinde birebir tekrar eden satırları, seçilen kolona veya kolonlara göre ya da tüm kolonlarda aynı olan satırları kaldırmaktır.
 
-`import pandas as pd`
+    import pandas as pd
 
 import kelimesi ile bir kütüphaneyi veya bir programı kullanmak istediğimizi belirtiyoruz. Burada veri işlemlerini gerçekleştirebilmek için Pandas kütüphanesini programımıza dahil ediyoruz.
 
@@ -28,7 +28,8 @@ Kısaca, as kullanarak Pandas kütüphanesi için kod içerisinde kullanacağım
     ) -> tuple[pd.DataFrame, int]:
 
 Bu blok fonksiyonumuzun giriş bölümüdür. Bunu bir metin olarak okumak istersek şöyle ifade edebiliriz, 
-remove_duplicates adında bir fonksiyon oluşturuyoruz. Bu fonksiyonun çalışması için iki adet parametreye, yani iki adet girdiye ihtiyacımız var. 
+remove_duplicates adında bir fonksiyon oluşturuyoruz. Bu fonksiyonun çalışması için iki adet parametreye, yani iki adet girdiye ihtiyacımız var.
+
 Bunlardan ilki df adında ki parametredir ve bir Pandas DataFrame olmalıdır.
 Diğer parametre ise subset adındadır. Bu parametre bir string, yani tek bir kolon adı veya stringlerden oluşan bir liste olabilir. Subset parametresi için herhangi bir değer göndermezse varsayılan olarak None kullanılır.
 Fonksiyonumuz çıktı olarak bir tuple döndürecektir. Bu tuple içerisinde bir adet DataFrame ve bir adet int, yani sayı bulunacaktır.
@@ -80,18 +81,14 @@ Bu blokta fonksiyon içerisin de aldığımız subset parametresini kontrol ediy
 İlk if bloğumuzda subset parametresinin bir string olup olmadığına bakıyoruz.
 Eğer subset bir string ise bunun tek bir kolon adı olduğunu kabul ediyoruz.
 
-Örneğin `subset = "email"`
-
-Bu, DataFrame içerisindeki email kolonuna göre duplicate kontrolü yapacağımız anlamına gelir.
-
+Örneğin `subset = "email"` Bu, DataFrame içerisindeki email kolonuna göre duplicate kontrolü yapacağımız anlamına gelir.
 Ancak kullanıcının bize gerçekten var olan bir kolon adı gönderdiğinden emin olmamız gerekir.
 
 Bu nedenle ikinci bir if kontrolü yapıyoruz:
 
-`if subset not in df.columns`
+    if subset not in df.columns
 
 Burada gönderilen kolon adının DataFrame içerisinde bulunup bulunmadığını kontrol ediyoruz.
-
 Eğer kolon mevcut değilse `raise ValueError(...)` ile hata oluşturuyoruz.
 
 Hata mesajı kısaca kullanıcıya, vermiş olduğunuz kolon adı DataFrame içerisinde bulunmamaktadır. şeklinde bilgi veriyor.
@@ -130,68 +127,52 @@ Kısaca kullanıcıya subset parametresinin str, list[str] veya None olması ger
 
 Tüm kontrollerimizi yaptıktan sonra artık aldığımız DataFrame ve subset değerimiz ile gerekli duplicate, yani tekrar eden satırları temizleme işlemine geçebiliriz.
 
-before = len(df)
-df = df.drop_duplicates(subset=subset)
-after = len(df)
-removed_count = before - after
-return df, removed_count
+    before = len(df)
+    df = df.drop_duplicates(subset=subset)
+    after = len(df)
+    removed_count = before - after
+    
+    return df, removed_count
 
 Öncelikle DataFrame içerisindeki toplam satır sayısını len() fonksiyonu ile alıyoruz `before = len(df)` Bu değeri before değişkeninde saklıyoruz. Bunu sonraki satırlarda kullanacağız.
 
-`df = df.drop_duplicates(subset=subset)` satırı ile duplicate kayıtları temizliyoruz.
-drop_duplicates(), Pandas kütüphanesinin bize sunduğu bir metottur.
-Bu metot içerisinde subset parametresini kullanarak duplicate kontrolünün hangi kolon veya kolonlara göre yapılacağını belirleyebiliriz.
+`df = df.drop_duplicates(subset=subset)` satırı ile duplicate kayıtları temizliyoruz. drop_duplicates(), Pandas kütüphanesinin bize sunduğu bir metottur. Bu metot içerisinde subset parametresini kullanarak duplicate kontrolünün hangi kolon veya kolonlara göre yapılacağını belirleyebiliriz.
 
 `subset = "email"` verirsek yalnızca email kolonuna göre duplicate kontrolü yapılır.
 
-Birden fazla kolon göndermek istersek `subset = ["name", "email"]` şeklinde kullanabiliriz. 
-Eğer subset=None ise bütün kolonlar dikkate alınır.
+Birden fazla kolon göndermek istersek `subset = ["name", "email"]` şeklinde kullanabiliriz. Eğer subset = None ise bütün kolonlar dikkate alınır.
 
-keep Parametresi
+### Pandas keep parametresi
 
 drop_duplicates() metodunun önemli parametrelerinden biri de keep parametresidir.
 Bu parametre duplicate kayıtlarla karşılaşıldığında hangi kaydın tutulacağını belirler.
 `keep="first"` varsayılan değerdir. Aynı olan satırlardan ilkini tutar, sonraki tekrarları siler.
 
-`df.drop_duplicates(keep="first")`
+    df.drop_duplicates(keep="first")
 
 `keep="last"` Aynı olan satırlardan sonuncusunu tutar, önceki tekrarları siler.
 
-`df.drop_duplicates(keep="last")`
+    df.drop_duplicates(keep="last")
 
 `keep=False` Aynı olan tüm satırları siler ve hiçbir duplicate kaydı bırakmaz.
 
-`df.drop_duplicates(keep=False)`
+    df.drop_duplicates(keep=False)
 
 Eğer keep parametresine herhangi bir değer verilmezse varsayılan olarak "first" kabul edilir.
-Genellikle özel bir ihtiyacımız olmadığı sürece varsayılan first kullanımı yeterlidir. Çünkü duplicate kayıtların tamamını silmek istemeyebiliriz ve gereksiz veri kaybından kaçınmak isteriz.
-Bu fonksiyonumuzda keep parametresini ayrıca belirtmediğimiz için Pandas’ın varsayılan değeri olan "first" kullanılır.
+Genellikle özel bir ihtiyacımız olmadığı sürece varsayılan first kullanımı yeterlidir. Çünkü duplicate kayıtların tamamını silmek istemeyebiliriz ve gereksiz veri kaybından kaçınmak isteriz. Bu fonksiyonumuzda keep parametresini ayrıca belirtmediğimiz için Pandas’ın varsayılan değeri olan "first" kullanılır.
 
-df değişkeninin güncellenmesi sırasında burada dikkat edilmesi gereken bir diğer nokta `df = df.drop_duplicates(subset=subset)`
-satırında elde ettiğimiz yeni DataFrame’i tekrar df değişkeninin üzerine yazıyoruz.
-Yani artık df değişkenimiz fonksiyona ilk gönderilen DataFrame ile aynı değildir.
-Duplicate kayıtlar temizlendikten sonraki, güncellenmiş DataFrame’i temsil etmektedir.
+df değişkeninin güncellenmesi sırasında burada dikkat edilmesi gereken bir diğer nokta `df = df.drop_duplicates(subset=subset)` satırında elde ettiğimiz yeni DataFrame’i tekrar df değişkeninin üzerine yazıyoruz. Yani artık df değişkenimiz fonksiyona ilk gönderilen DataFrame ile aynı değildir. Duplicate kayıtlar temizlendikten sonraki, güncellenmiş DataFrame’i temsil etmektedir.
 
 after Değişkeni duplicate kayıtları temizledikten sonra güncellenmiş DataFrame’in satır sayısını tekrar alıyoruz `after = len(df)`
 Bunun temel amacı fonksiyonumuzun döndüreceği removed_count değerini hesaplamaktır.
 
-`removed_count = before - after`
+    removed_count = before - after
 
-Burada ilk DataFrame’in satır sayısından duplicate kayıtlar temizlendikten sonraki DataFrame’in satır sayısını çıkarıyoruz.
-İlk DataFrame satır sayısı - Son DataFrame satır sayısı = Silinen satır sayısı
-Örneğin başlangıçta 100 satırımız varsa ve duplicate kayıtları temizledikten sonra 95 satır kaldıysa 5 silinen satır var demektir.
+Burada ilk DataFrame’in satır sayısından duplicate kayıtlar temizlendikten sonraki DataFrame’in satır sayısını çıkarıyoruz. İlk DataFrame satır sayısı - Son DataFrame satır sayısı = Silinen satır sayısı Örneğin başlangıçta 100 satırımız varsa ve duplicate kayıtları temizledikten sonra 95 satır kaldıysa 5 silinen satır var demektir.
 
-`return df, removed_count`
+    return df, removed_count
 
-ile fonksiyonumuz iki değer döndürür. İlk değer df
-
-→ duplicate kayıtları temizlenmiş DataFrame’dir.
-
-İkinci değer: removed_count
-
-→ kaç adet duplicate satırın kaldırıldığını gösteren sayıdır.
-
-Dolayısıyla fonksiyonumuzun çıktısı temizlenmiş DataFrame + Silinen satır sayısı şeklindedir.
+ile fonksiyonumuz iki değer döndürür. İlk çıktımız olan df duplicate kayıtları temizlenmiş DataFrame’dir. İkinci çıktımız olan removed_count kaç adet duplicate satırın kaldırıldığını gösteren sayıdır. Dolayısıyla fonksiyonumuzun çıktısı temizlenmiş DataFrame ve Silinen satır sayısı şeklindedir.
 
 ## Kullanım Örneği
 
