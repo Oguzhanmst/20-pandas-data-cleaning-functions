@@ -1,9 +1,5 @@
 # Remove Duplicates
 
-<div align="center">
-  <img src="./remove_duplicates.png" alt="Remove Duplicates Function" width="700">
-</div>
-
 ### Fonksiyonun Temel Amacı
 
 Bu fonksiyonun temel amacı, elimizdeki veriler içerisinde birebir tekrar eden satırları, seçilen kolona veya kolonlara göre ya da tüm kolonlarda aynı olan satırları kaldırmaktır.

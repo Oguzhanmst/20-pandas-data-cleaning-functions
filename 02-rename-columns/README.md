@@ -1,9 +1,5 @@
 # Rename Columns
 
-<div align="center">
-  <img src="./rename_columns.png" alt="Rename Columns Function" width="700">
-</div>
-
 ### Fonksiyonun Temel Amacı
 
 Bu fonksiyonun amacı Pandas DataFrame içerisinde bulunan kolon isimlerini alınan parametre tarafından verilen bir eşleştirmeye göre yeniden adlandırmaktır.

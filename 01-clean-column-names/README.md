@@ -1,9 +1,5 @@
 # Clean Column Names
 
-<div align="center">
-  <img src="./clean_column_names.png" alt="Clean Column Names Function" width="700">
-</div>
-
 ### Fonksiyonun Temel Amacı
 
 Bu fonksiyonun amacı, DataFrame içerisinde bulunan kolon isimlerini standart ve kullanılabilir bir formata dönüştürmektir.
