@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="20_pandas_data_cleaning_functions/cleanpy.png" alt="Data Cleaning" width="700">
+  <img src="cleanpy.png" alt="Data Cleaning" width="700">
 </p>
 
 ## Pandas Data Cleaning Functions
